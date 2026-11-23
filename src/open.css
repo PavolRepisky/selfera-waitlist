@@ -16,4 +16,4 @@
 @media (hover: hover) {
   .store:hover { background: var(--white); }
 }
-.store:focus-visible, .open-app:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.store:focus-visible, .open-app:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }

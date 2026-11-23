@@ -7,10 +7,10 @@ import { link } from './depth';
 // the inverted alpha, blue the hard mask. Built here the same way the
 // reference builds it, so any transparent PNG works as the logo.
 
-// The mobile app's accent (gradients.accent: peach, rose, lavender), laid
+// The mobile app's accent (gradients.accent: gold, coral, pink), laid
 // bottom left to top right by the shader; the metal's own shine is worked
 // out there.
-const COLORS = ['#f7c3a0', '#efa3b7', '#d8c6ee'];
+const COLORS = ['#ffc56b', '#ff8f66', '#f0648c'];
 const UNIFORMS: Record<string, number> = {
   u_angle: 20,
   u_bend: 0.24,
