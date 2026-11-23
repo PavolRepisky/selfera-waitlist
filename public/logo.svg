@@ -2,9 +2,9 @@
   <!-- gradients.accent from mobile-app/constants/theme.ts, bottom left to top right -->
   <defs>
     <linearGradient id="accent" gradientUnits="userSpaceOnUse" x1="16" y1="84" x2="84" y2="16">
-      <stop stop-color="#FFC56B"/>
-      <stop offset="0.5" stop-color="#FF8F66"/>
-      <stop offset="1" stop-color="#F0648C"/>
+      <stop stop-color="#F8CB85"/>
+      <stop offset="0.5" stop-color="#F59C7C"/>
+      <stop offset="1" stop-color="#EA7F9D"/>
     </linearGradient>
   </defs>
   <path d="M58.1 14.92A36 36 0 0 1 80.86 31.46" stroke="url(#accent)"/>

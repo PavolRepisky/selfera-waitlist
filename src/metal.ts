@@ -10,7 +10,7 @@ import { link } from './depth';
 // The mobile app's accent (gradients.accent: gold, coral, pink), laid
 // bottom left to top right by the shader; the metal's own shine is worked
 // out there.
-const COLORS = ['#ffc56b', '#ff8f66', '#f0648c'];
+const COLORS = ['#f8cb85', '#f59c7c', '#ea7f9d'];
 const UNIFORMS: Record<string, number> = {
   u_angle: 20,
   u_bend: 0.24,
