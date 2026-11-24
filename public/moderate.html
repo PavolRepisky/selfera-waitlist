@@ -87,7 +87,13 @@
   const app = document.getElementById('app');
   const params = new URLSearchParams(location.hash.slice(1));
   const token = params.get('t');
-  const api = params.get('api');
+  // The address is in the link, but only ours is ever called: a link made by
+  // someone else would otherwise fill this page from their server.
+  const APIS = [
+    'https://qriiomjpcqbmnkfdaohe.supabase.co/functions/v1/moderate',
+    'http://127.0.0.1:54321/functions/v1/moderate',
+  ];
+  const api = APIS.find((known) => known === params.get('api'));
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const show = (html) => { app.innerHTML = '<div class="brand">Selfera · moderation</div>' + html; };
@@ -122,7 +128,7 @@
           `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="${esc(p.label)}" loading="lazy"></a><figcaption>${esc(p.label)}</figcaption></figure>`).join('')}</div></div>`
       : '';
     const suggested = v.action === v.suggested ? '<span class="badge">suggested</span>' : '';
-    const strikes = v.subject ? `${v.strikes} so far` : '—';
+    const strikes = v.subject ? `${esc(v.strikes)} so far` : '—';
     const suspended = v.subject && v.subject.suspended_until ? `<dt>Suspended</dt><dd>until ${esc(v.subject.suspended_until)}</dd>` : '';
 
     show(`<h1>${esc(LABELS[v.action])}?${suggested}</h1>
@@ -132,7 +138,7 @@
         <dt>Reason</dt><dd>${esc(r.reason.replace('_', ' '))}</dd>
         <dt>Their words</dt><dd class="quote">${esc(r.details || '—')}</dd>
         <dt>Reported</dt><dd>${esc(new Date(r.created_at).toLocaleString())} by ${who(v.reporter)}</dd>
-        <dt>Reported by</dt><dd>${v.context.reporters} ${v.context.reporters === 1 ? 'person' : 'people'}</dd>
+        <dt>Reported by</dt><dd>${esc(v.context.reporters)} ${v.context.reporters === 1 ? 'person' : 'people'}</dd>
         <dt>Strikes</dt><dd>${strikes} (suggested: ${esc(LABELS[v.suggested])})</dd>
         ${suspended}
       </dl></div>
@@ -163,14 +169,14 @@
       </dl></div>`;
     const posts = c.posts.length
       ? `<div class="card"><h2>Recent posts</h2>${c.posts.map((d) => `
-          <p class="meta">Day ${d.day} · ${esc(d.era)} · ${esc(date(d.at))}</p>
+          <p class="meta">Day ${esc(d.day)} · ${esc(d.era)} · ${esc(date(d.at))}</p>
           ${d.caption ? `<p class="quote">${esc(d.caption)}</p>` : ''}
           <div class="photos small">${d.photos.map((ph) =>
             `<figure><a href="${esc(ph.url)}" target="_blank" rel="noopener"><img src="${esc(ph.url)}" alt="${esc(ph.label)}" loading="lazy"></a><figcaption>${esc(ph.label)}</figcaption></figure>`).join('')}</div>`).join('')}</div>`
       : '';
     const comments = c.comments.length
       ? `<div class="card"><h2>Latest comments</h2>${c.comments.map((m) =>
-          `<p class="meta">${esc(date(m.created_at))} · under a Day ${m.day} post</p><p class="quote">${esc(m.body)}</p>`).join('')}</div>`
+          `<p class="meta">${esc(date(m.created_at))} · under a Day ${esc(m.day)} post</p><p class="quote">${esc(m.body)}</p>`).join('')}</div>`
       : '';
     const earlier = `<div class="card"><h2>Earlier reports</h2>${c.earlier.length
       ? c.earlier.map((r) => `<p class="meta">${esc(date(r.created_at))} · ${esc(r.kind)} · ${esc(r.reason.replace('_', ' '))} · ${esc(r.status)}</p>
@@ -192,7 +198,7 @@
       if (res.already) {
         return show(`<h1>Already handled</h1><p class="sub">This report was ${esc(res.status)}${res.resolution ? ': ' + esc(res.resolution) : '.'}</p>`);
       }
-      const strikes = res.strikes === null ? '' : `<dt>Strikes now</dt><dd>${res.strikes}</dd><dt>That calls for</dt><dd>${esc(res.calls_for)}</dd>`;
+      const strikes = res.strikes === null ? '' : `<dt>Strikes now</dt><dd>${esc(res.strikes)}</dd><dt>That calls for</dt><dd>${esc(res.calls_for)}</dd>`;
       show(`<div class="done">✓</div><h1>Done</h1>
         <div class="card"><dl><dt>What was done</dt><dd>${esc(res.done)}</dd>${strikes}</dl></div>
         <p class="hint">The report is closed. You can close this page.</p>`);
