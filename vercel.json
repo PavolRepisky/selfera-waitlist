@@ -5,7 +5,7 @@
     {
       "source": "/get",
       "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPad|iPod).*" }],
-      "destination": "https://apps.apple.com/search?term=selfera",
+      "destination": "https://apps.apple.com/app/id6830054503",
       "permanent": false
     },
     {

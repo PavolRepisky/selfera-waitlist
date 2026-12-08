@@ -4,10 +4,10 @@
 // where the phone doesn't pass links to apps (a link inside Instagram, or
 // one typed into the browser).
 
-// The app's store pages. The App Store's id only exists once the listing is
-// made, so until then this is the same search the app's update screen uses
+// The app's store pages, the App Store's by its id, which works in every
+// country's store; the app's update screen uses the same
 // (mobile-app/lib/appVersion.ts).
-const APP_STORE = 'https://apps.apple.com/search?term=selfera';
+const APP_STORE = 'https://apps.apple.com/app/id6830054503';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=app.selfera';
 
 const [, kind, raw = ''] = location.pathname.split('/');
